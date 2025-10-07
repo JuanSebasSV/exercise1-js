@@ -1,0 +1,159 @@
+/* === ESTILO OSCURO CON HUMO DINÁMICO (CANVAS) === */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --color-fondo: #000000; /* Fondo negro puro */
+  --color-acento: #b84dff; /* Morado para brillos */
+  --color-texto: #f5f5f5;  /* Blanco suave */
+}
+
+/* Reinicio */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-fondo);
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-texto);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* El canvas de humo (JS) irá detrás del contenido */
+canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1 !important;
+  pointer-events: none;
+}
+
+/* === TITULO PRINCIPAL === */
+h1 {
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  margin-top: 50px;
+  color: var(--color-texto);
+  text-shadow: 0 0 15px var(--color-acento), 0 0 30px rgba(184, 77, 255, 0.4);
+  animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* === SUBTÍTULOS === */
+h2 {
+  text-align: left;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6rem;
+  color: var(--color-acento);
+  margin: 40px 0 10px 0;
+  border-left: 4px solid var(--color-acento);
+  padding-left: 10px;
+  transition: 0.3s ease;
+}
+
+h2:hover {
+  text-shadow: 0 0 15px var(--color-acento);
+  transform: translateX(5px);
+}
+
+/* === PÁRRAFOS === */
+p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 850px;
+  margin: 0 auto 20px auto;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(184, 77, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+p:hover {
+  transform: scale(1.02);
+  text-shadow: 0 0 10px var(--color-acento);
+}
+
+/* === EFECTO BRILLO EN TEXTO === */
+h1:hover, h2:hover, p:hover {
+  color: #fff;
+  text-shadow: 0 0 10px var(--color-acento), 0 0 30px var(--color-acento);
+}
+
+/* === BOTONES === */
+button {
+  display: block;
+  margin: 60px auto;
+  padding: 15px 45px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  border: 2px solid var(--color-acento);
+  border-radius: 40px;
+  background: transparent;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--color-acento), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+button:hover::before {
+  opacity: 0.7;
+  animation: pulsar 1.8s infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.25); opacity: 0.3; }
+}
+
+button:hover {
+  box-shadow: 0 0 20px var(--color-acento), 0 0 40px var(--color-acento);
+  transform: scale(1.05);
+  background: rgba(184, 77, 255, 0.08);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-acento);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d37aff;
+}
