@@ -1,0 +1,208 @@
+/* ejercicios.css */
+/* Mantén la estética oscura y morada para que combine con index */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --bg: #040404;
+  --accent: #b84dff;
+  --text: #eae6ff;
+  --card: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background: linear-gradient(180deg, #000000 0%, #070007 100%);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  min-height:100vh;
+  padding-bottom: 80px;
+}
+
+/* Header */
+.site-header{
+  text-align:center;
+  padding: 28px 18px 10px 18px;
+  position: relative;
+}
+.site-header h1{
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.2rem;
+  color: var(--text);
+  text-shadow: 0 0 12px var(--accent);
+}
+.site-header .sub{
+  margin-top:8px;
+  color: #cfc7ff;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+.volver{
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 8px 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.volver:hover{ transform: translateX(-4px); box-shadow: 0 0 18px var(--accent);}
+
+/* Contenedor principal */
+.container{
+  width: min(1100px, 94%);
+  margin: 22px auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+/* Cada ejercicio como tarjeta */
+.ejercicio{
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 18px;
+  align-items: center;
+  background: var(--card);
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 30px rgba(184,77,255,0.06);
+  border-left: 6px solid rgba(184,77,255,0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ejercicio:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 8px 40px rgba(184,77,255,0.12);
+}
+
+/* Texto */
+.ejercicio .texto h2{
+  font-family: 'Orbitron', sans-serif;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+.ejercicio .texto p {
+  color: #e8e1ff;
+  font-size: 1.1rem;            /* aumenta el tamaño */
+  font-weight: 700;             /* negrilla */
+  line-height: 1.8;             /* más espaciado para mejor lectura */
+  background: transparent;
+  padding-right: 6px;
+  text-shadow: 0 0 6px rgba(184, 77, 255, 0.8); /* brillo suave morado */
+}
+
+/* Imagen: alargada en width (landscape) */
+.fig{
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #cfc7ff;
+}
+.ej-img{
+  width: 100%;
+  height: 140px; /* altura fija para dar apariencia alargada */
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 8px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Footer */
+.site-footer{
+  margin-top: 36px;
+  text-align: center;
+  color: #c9c0ff;
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 860px){
+  .ejercicio{ grid-template-columns: 1fr; }
+  .ej-img{ height: 180px; }
+  .volver{ top: 8px; left: 8px; padding: 6px 10px;}
+}
+
+/* === VISOR DE IMÁGENES A PANTALLA COMPLETA === */
+.img-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.img-overlay.activo {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.img-grande {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(184, 77, 255, 0.6);
+  border: 2px solid rgba(184, 77, 255, 0.3);
+  object-fit: contain;
+  animation: aparecer 0.35s ease;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cerrar-overlay {
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  font-size: 1.8rem;
+  color: #fff;
+  background: rgba(184,77,255,0.25);
+  border: 2px solid rgba(184,77,255,0.4);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.cerrar-overlay:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--accent);
+}
+
+/* === BOTÓN SALUDO (EJERCICIO 10) === */
+.btn-saludo {
+  background: linear-gradient(90deg, rgba(184,77,255,0.9), rgba(104,0,204,0.9));
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  margin-top: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(184,77,255,0.5);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-saludo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(184,77,255,0.8);
+}
